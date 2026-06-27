@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "cursorsaver",
+  "version": "1.0.0",
+  "identifier": "ru.zavarich.cursorSaver",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "Cursor Saver",
+        "x": 0,
+        "y": 0,
+        "width": 50,
+        "height": 50,
+        "fullscreen": true,
+        "resizable": false,
+        "focus": true,
+        "skipTaskbar": true,
+        "decorations": false,
+        "transparent": true,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/icon.ico"
+    ]
+  }
+}

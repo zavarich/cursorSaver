@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+      * {
+        height: 100%;
+        margin: 0;
+        background-color: transparent;
+        cursor: default;
+        animation: save 300ms linear;
+      }
+      @keyframes save {
+        from { cursor: none; }
+        to { cursor: default; }
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      const { exit } = window.__TAURI__.process;
+      const currentWindow = window.__TAURI__.window.getCurrentWindow()
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        if (currentWindow) {
+          await currentWindow.show();
+        }
+
+        setTimeout(async () => {
+          await exit(0);
+        }, 350);
+      });
+    </script>
+  </body>
+</html>
